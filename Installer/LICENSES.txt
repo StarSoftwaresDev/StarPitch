@@ -1,0 +1,19 @@
+StarPitch is free software, licensed under the GNU Affero General Public
+License version 3 or later (AGPLv3+).
+Source: https://github.com/StarSoftwares/StarPitch
+
+StarPitch uses these third-party components.
+
+Rubber Band Library v4.0.0
+Copyright (c) Breakfast Quay
+GNU General Public License, version 2 or (at your option) any later version.
+Source: https://github.com/breakfastquay/rubberband
+Website: https://breakfastquay.com/rubberband/
+Licence text: https://www.gnu.org/licenses/old-licenses/gpl-2.0.html
+
+JUCE 8
+Copyright (c) Raw Material Software Limited
+GNU Affero General Public License version 3 (AGPLv3).
+Source: https://github.com/juce-framework/JUCE
+Website: https://juce.com
+Licence text: https://www.gnu.org/licenses/agpl-3.0.html
