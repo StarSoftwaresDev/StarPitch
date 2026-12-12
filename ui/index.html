@@ -9,9 +9,11 @@
 :root{--bg:#f0eedd;--ink:#000;--sky:#4fb0ea;--blue:#2a8ad8;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 
 
-html,body{height:100%;margin:0}
+html,body{height:100%;height:100dvh;margin:0;min-width:0}
 body{background:var(--sky);background-image:radial-gradient(#2f8fd0 1.5px,transparent 1.7px);background-size:16px 16px;color:var(--ink);font-family:"Caveat","Segoe Print","Bradley Hand",cursive;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;user-select:none;-webkit-user-select:none}
-svg{width:min(92%,calc(100vh - 80px),560px);height:auto;touch-action:none;overflow:visible}
+svg{flex:0 1 auto;width:min(92%,560px);height:auto;max-height:100%;min-width:0;min-height:0;touch-action:none;overflow:visible}
+#big:focus,#aUp:focus,#aDn:focus{outline:none}
+#big:focus-visible,#aUp:focus-visible,#aDn:focus-visible{outline:3px solid #151513;outline-offset:4px}
 #big{cursor:ns-resize}
 .ar{stroke:var(--ink);opacity:.5}
 .gl{fill:var(--ink);fill-rule:evenodd;stroke:none}.gl.sh{fill:#ffc933}
@@ -21,7 +23,9 @@ html,body{height:100%}
 .tb{flex:none;background:#000;color:#f0eedd;display:flex;align-items:center;gap:8px;padding:6px 8px;font:400 .58rem 'Press Start 2P','Courier New',monospace;user-select:none}
 .tb i{flex:1;height:9px;background:repeating-linear-gradient(#f0eedd 0 1px,transparent 1px 3px)}
 .tb b{border:2px solid #f0eedd;width:18px;height:18px;display:grid;place-items:center;font-size:.7rem}
-.cnt{flex:1;min-height:0;display:flex;align-items:center;justify-content:center}
+.cnt{flex:1;min-height:0;min-width:0;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.tb span{white-space:nowrap;overflow:hidden;text-overflow:clip;min-width:0}
+@media (max-width:420px),(max-height:420px){.win{inset:6px 9px 9px 6px;box-shadow:0 0 0 2px var(--blue),4px 4px 0 2px #000}.tb{font-size:.45rem;padding:4px 6px;gap:6px}.tb b{width:14px;height:14px;font-size:.55rem}}
 </style>
 </head>
 <body>
@@ -30,7 +34,7 @@ html,body{height:100%}
 <defs><filter id="marker" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.07" numOctaves="2" seed="5" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.6"/></filter><clipPath id="clip"><circle cx="240" cy="232" r="158"/></clipPath><filter id="rough" x="-30%" y="-30%" width="160%" height="160%"><feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="2" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="5"/></filter></defs>
 <g id="snow" clip-path="url(#clip)" fill="#d7eaff" stroke="#5b8fd8" stroke-width="2"></g>
 <g id="wrap" transform="translate(240 232)">
-<g id="big" filter="url(#rough)" stroke="#151513" stroke-linejoin="round" stroke-linecap="round">
+<g id="big" tabindex="0" role="slider" aria-label="Pitch in semitones" aria-orientation="vertical" aria-valuemin="-12" aria-valuemax="12" aria-valuenow="0" aria-valuetext="0 semitones" filter="url(#rough)" stroke="#151513" stroke-linejoin="round" stroke-linecap="round">
 <path id="body" stroke-width="9" d="M-8,-128 L30,-62 L112,-84 L70,-6 L98,92 L8,66 L-72,128 L-62,34 L-132,-22 L-52,-54 Z"/>
 <g id="face" stroke="none">
 <circle id="chL" cx="-46" cy="12" r="10"/><circle id="chR" cx="46" cy="12" r="10"/>
@@ -50,10 +54,10 @@ html,body{height:100%}
 <g id="tTopSh" class="gl sh" transform="translate(5 5)"></g>
 <g id="tTop" class="gl"></g>
 <g id="tBot" class="gl"></g>
-<text id="num" x="444" y="222" font-size="30" font-weight="600" style="font-family:'Marker Felt','Bradley Hand','Segoe Print',cursive">0</text>
+<text id="num" x="462" y="222" font-size="30" font-weight="600" style="text-anchor:end;font-variant-numeric:tabular-nums;font-family:'Marker Felt','Bradley Hand','Segoe Print',cursive">0</text>
 <text id="ver" x="470" y="474" font-size="13" opacity=".4" style="text-anchor:end;font-family:'Marker Felt','Bradley Hand','Segoe Print',cursive">v0.2.0</text>
-<g id="aDn" style="cursor:pointer"><g id="gDn" class="ar" filter="url(#marker)" fill="none" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M72.1,138.9 A192,192 0 0 0 52.2,192.1"/><path d="M64.0,182.2 L52.2,192.1 L45.5,178.2"/></g><path d="M72.1,138.9 A192,192 0 0 0 52.2,192.1" fill="none" stroke="transparent" stroke-width="40" pointer-events="stroke"/></g>
-<g id="aUp" style="cursor:pointer"><g id="gUp" class="ar" filter="url(#marker)" fill="none" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M404.6,330.8 A192,192 0 0 0 426.3,278.4"/><path d="M414.2,287.9 L426.3,278.4 L432.5,292.5"/></g><path d="M404.6,330.8 A192,192 0 0 0 426.3,278.4" fill="none" stroke="transparent" stroke-width="40" pointer-events="stroke"/></g>
+<g id="aDn" tabindex="0" role="button" aria-label="Pitch down one semitone" style="cursor:pointer"><g id="gDn" class="ar" filter="url(#marker)" fill="none" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M72.1,138.9 A192,192 0 0 0 52.2,192.1"/><path d="M64.0,182.2 L52.2,192.1 L45.5,178.2"/></g><path d="M72.1,138.9 A192,192 0 0 0 52.2,192.1" fill="none" stroke="transparent" stroke-width="40" pointer-events="stroke"/></g>
+<g id="aUp" tabindex="0" role="button" aria-label="Pitch up one semitone" style="cursor:pointer"><g id="gUp" class="ar" filter="url(#marker)" fill="none" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M404.6,330.8 A192,192 0 0 0 426.3,278.4"/><path d="M414.2,287.9 L426.3,278.4 L432.5,292.5"/></g><path d="M404.6,330.8 A192,192 0 0 0 426.3,278.4" fill="none" stroke="transparent" stroke-width="40" pointer-events="stroke"/></g>
 </svg>
 </div></div>
 <script>
@@ -65,7 +69,7 @@ var gUp=$('gUp'),gDn=$('gDn'),ring=$('ring'),big=$('big'),body=$('body'),wrap=$(
 var lids=[$('lidL'),$('lidR')],eyes=[$('eL'),$('eR')],pups=[$('pL'),$('pR')],ex=[-27,27],ey=-14;
 var sweat=$('sweat').children,snow=$('snow'),NS='http://www.w3.org/2000/svg',flakes=[];
 for(var i=0;i<10;i++){var c=document.createElementNS(NS,'circle');c.setAttribute('r',3+(i%3));snow.appendChild(c);flakes.push({c:c,x:95+i*32,p:i*0.37})}
-function set(v,fh){v=Math.max(-12,Math.min(12,Math.round(v)));if(v!==S){S=v;pulse=1;if(!fh)used=true;if(!fh&&window.__JUCE__&&window.__JUCE__.backend)window.__JUCE__.backend.emitEvent('pitch',{value:S})}num.textContent=(S>0?'+':S<0?'−':'')+Math.abs(S)}
+function set(v,fh){v=Math.max(-12,Math.min(12,Math.round(v)));if(v!==S){S=v;pulse=1;if(!fh)used=true;if(!fh&&window.__JUCE__&&window.__JUCE__.backend)window.__JUCE__.backend.emitEvent('pitch',{value:S})}num.textContent=(S>0?'+':S<0?'−':'')+Math.abs(S);big.setAttribute('aria-valuenow',S);big.setAttribute('aria-valuetext',(S>0?'+':'')+S+' semitones')}
 function hue(v){return v<0?215+(48-215)*((v+12)/12):48+(4-48)*(v/12)}
 var dy=null,ds=0;
 big.addEventListener('pointerdown',function(e){dy=e.clientY;ds=S;big.setPointerCapture(e.pointerId)});
@@ -73,7 +77,9 @@ big.addEventListener('pointermove',function(e){if(dy!==null)set(ds+(dy-e.clientY
 big.addEventListener('pointerup',function(){dy=null});big.addEventListener('pointercancel',function(){dy=null});
 big.addEventListener('dblclick',function(){set(0)});
 document.addEventListener('wheel',function(e){set(S+(e.deltaY<0?1:-1))},{passive:true});
-document.addEventListener('keydown',function(e){if(e.key==='ArrowUp')set(S+1);if(e.key==='ArrowDown')set(S-1)});
+document.addEventListener('keydown',function(e){if(e.altKey||e.ctrlKey||e.metaKey)return;var a=document.activeElement,btn=a&&a.getAttribute&&a.getAttribute('role')==='button';
+if(btn&&(e.key==='Enter'||e.key===' ')){e.preventDefault();set(S+(a.id==='aUp'?1:-1));return}
+var k=e.key;if(k==='ArrowUp'||k==='ArrowRight')set(S+1);else if(k==='ArrowDown'||k==='ArrowLeft')set(S-1);else if(k==='PageUp')set(S+12);else if(k==='PageDown')set(S-12);else if(k==='Home')set(0);else return;e.preventDefault()});
 document.addEventListener('pointermove',function(e){var r=svg.getBoundingClientRect();mx=Math.max(-1,Math.min(1,(e.clientX-r.left-r.width/2)/(r.width/2)));my=Math.max(-1,Math.min(1,(e.clientY-r.top-r.height/2)/(r.height/2)))});
 function sh(el,v){el.style.display=v?'':'none'}
 function frame(now){
