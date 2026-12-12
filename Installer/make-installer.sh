@@ -1,5 +1,8 @@
 #!/bin/bash
-set -e
+set -euo pipefail
+
+die() { echo "ERROR: $*" >&2; exit 1; }
+step() { echo "==> $*"; }
 CONTACT="abdsdn0@gmail.com"
 VERSION="0.2.0"
 SRC_URL="https://github.com/StarSoftwares/StarPitch"
@@ -9,17 +12,30 @@ OUTDIR=~/Desktop/StarPitch/01_Plugins/StarPitch/Builds
 DMG="$OUTDIR/StarPitch_v${VERSION}-beta_Mac.dmg"
 FULL_AGPL=~/Desktop/StarPitch/LICENSE   # optional: full AGPLv3 text, appended if present
 
+# ---------- checks ----------
+step "Checking tools and inputs"
+for tool in codesign pkgbuild productbuild plutil hdiutil; do
+  command -v "$tool" > /dev/null 2>&1 || die "required tool '$tool' not found (this script must run on macOS with Xcode command line tools)"
+done
+[ -d "$BUILD/VST3/StarPitch.vst3" ] || die "VST3 build not found: $BUILD/VST3/StarPitch.vst3 (build the Release target first)"
+[ -d "$BUILD/AU/StarPitch.component" ] || die "AU build not found: $BUILD/AU/StarPitch.component (build the Release target first)"
+if [ ! -f "$FULL_AGPL" ]; then
+  echo "WARNING: $FULL_AGPL not found; full AGPLv3 text will not be appended to LICENSE.txt" >&2
+fi
+
 mkdir -p "$OUTDIR"
 T=$(mktemp -d "${TMPDIR:-/tmp}/pkgbuild-tmp.XXXXXX")
 trap 'rm -rf "$T"' EXIT
 rm -f "$DMG"
-mkdir -p $T/vst3 $T/au $T/scripts $T/res $T/pkgs $T/dmg
+mkdir -p "$T"/vst3 "$T"/au "$T"/scripts "$T"/res "$T"/pkgs "$T"/dmg
+
+step "Copying and signing plugins"
 
 # ---------- plugins from the build ----------
-cp -R "$BUILD/VST3/StarPitch.vst3" $T/vst3/
-cp -R "$BUILD/AU/StarPitch.component" $T/au/
-codesign --force --deep --sign - $T/vst3/StarPitch.vst3
-codesign --force --deep --sign - $T/au/StarPitch.component
+cp -R "$BUILD/VST3/StarPitch.vst3" "$T/vst3/"
+cp -R "$BUILD/AU/StarPitch.component" "$T/au/"
+codesign --force --deep --sign - "$T/vst3/StarPitch.vst3"
+codesign --force --deep --sign - "$T/au/StarPitch.component"
 
 # ---------- README ----------
 cat > $T/res/README.txt << EOF
@@ -166,6 +182,7 @@ EOF
 chmod +x $T/scripts/postinstall
 
 # ---------- packages ----------
+step "Building packages"
 for k in vst3 au; do
   pkgbuild --analyze --root $T/$k $T/$k.plist > /dev/null
   plutil -replace 0.BundleIsRelocatable -bool false $T/$k.plist
@@ -184,6 +201,9 @@ productbuild --distribution $T/dist.xml --resources $T/res --package-path $T/pkg
 
 cp $T/res/README.txt $T/res/LICENSE.txt $T/dmg/
 
+step "Creating disk image"
 hdiutil create -volname "StarPitch Beta" -srcfolder $T/dmg -ov -format UDZO "$DMG"
+[ -f "$DMG" ] || die "DMG was not created: $DMG"
 ls -lh "$DMG"
-open "$OUTDIR"
+step "Done: $DMG"
+open "$OUTDIR" || true
