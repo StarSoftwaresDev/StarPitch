@@ -226,13 +226,19 @@ public:
     //==============================================================================
     void prepareToPlay(double sampleRate, int samplesPerBlock) override
     {
+        std::unique_ptr<Stretcher> oldM, oldS;
         {
             const juce::SpinLock::ScopedLockType lock(engineLock);
             sr = sampleRate;
             maxChunk = std::max(1, samplesPerBlock);
             for (auto* v : { &bm, &bs, &bom, &bos })
                 v->assign((size_t) maxChunk, 0.f);
+            // Old engines were built for the previous rate/block size; never run them
+            // against the new scratch buffers. Output is silent until reconfigure() swaps.
+            oldM = std::move(engM); oldS = std::move(engS);
+            adaptG = 1.f; eM = eS = 0.f;
         }
+        oldM.reset(); oldS.reset();   // free outside the audio lock
         reconfigure();
         setLatencySamples(reportedLatency.load());
     }
@@ -334,6 +340,7 @@ private:
         double em = 0.0, es = 0.0;
         for (int i = 0; i < n; ++i) { em += (double) m[i] * m[i]; es += (double) s[i] * s[i]; }
         em /= n; es /= n;
+        if (! std::isfinite(em) || ! std::isfinite(es)) { eM = eS = 0.f; return 1.f; }   // NaN/Inf input must not poison the smoother
         const float a = 1.f - std::exp(-(float) n / (0.1f * (float) sr));
         eM += a * ((float) em - eM);
         eS += a * ((float) es - eS);
