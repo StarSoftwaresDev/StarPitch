@@ -18,9 +18,19 @@ svg{width:min(92%,calc(100vh - 80px),560px);height:auto;touch-action:none;overfl
 text{fill:var(--ink);text-anchor:middle;pointer-events:none}
 html,body{height:100%}
 .win{position:fixed;inset:14px 20px 20px 14px;border:3px solid #000;background:var(--bg);background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/><feComponentTransfer><feFuncA type='table' tableValues='0 .26'/></feComponentTransfer></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");box-shadow:0 0 0 3px var(--blue),9px 9px 0 3px #000;display:flex;flex-direction:column;overflow:hidden}
-.tb{flex:none;background:#000;color:#f0eedd;display:flex;align-items:center;gap:8px;padding:6px 8px;font:400 .58rem 'Press Start 2P','Courier New',monospace;user-select:none}
+.tb{flex:none;background:#151513;color:#f0eedd;display:flex;align-items:center;gap:10px;padding:8px 10px;font:400 .6rem/1 'Press Start 2P','Courier New',monospace;letter-spacing:.04em;user-select:none;image-rendering:pixelated}
 .tb i{flex:1;height:9px;background:repeating-linear-gradient(#f0eedd 0 1px,transparent 1px 3px)}
-.tb b{border:2px solid #f0eedd;width:18px;height:18px;display:grid;place-items:center;font-size:.7rem}
+.tb b{border:2px solid #f0eedd;width:20px;height:20px;box-sizing:border-box;display:grid;place-items:center;font-size:.6rem;line-height:1;cursor:pointer;transition:background .1s,color .1s}
+.tb b:hover{background:#FFC933;border-color:#FFC933;color:#151513}
+.tb b:active{background:#FF6FA8;border-color:#FF6FA8;color:#151513;transform:translate(1px,1px)}
+#aUp,#aDn{outline:none}
+#aUp:hover .ar,#aDn:hover .ar{opacity:1!important;stroke-width:5}
+#aUp:active .ar,#aDn:active .ar{stroke:#FF6FA8!important;opacity:1!important}
+#aUp:focus-visible .ar,#aDn:focus-visible .ar{stroke:#FFC933!important;opacity:1!important}
+#big:hover #body{stroke:#0B2A4A}
+#big:active{cursor:grabbing}
+#num{font-family:'Press Start 2P','Courier New',monospace!important;font-size:26px;font-weight:400;fill:#151513}
+#ver{font-family:'VT323','Courier New',monospace!important;font-size:18px;opacity:.7}
 .cnt{flex:1;min-height:0;display:flex;align-items:center;justify-content:center}
 </style>
 </head>
@@ -50,10 +60,10 @@ html,body{height:100%}
 <g id="tTopSh" class="gl sh" transform="translate(5 5)"></g>
 <g id="tTop" class="gl"></g>
 <g id="tBot" class="gl"></g>
-<text id="num" x="444" y="222" font-size="30" font-weight="600" style="font-family:'Marker Felt','Bradley Hand','Segoe Print',cursive">0</text>
-<text id="ver" x="470" y="474" font-size="13" opacity=".4" style="text-anchor:end;font-family:'Marker Felt','Bradley Hand','Segoe Print',cursive">v0.2.0</text>
-<g id="aDn" style="cursor:pointer"><g id="gDn" class="ar" filter="url(#marker)" fill="none" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M72.1,138.9 A192,192 0 0 0 52.2,192.1"/><path d="M64.0,182.2 L52.2,192.1 L45.5,178.2"/></g><path d="M72.1,138.9 A192,192 0 0 0 52.2,192.1" fill="none" stroke="transparent" stroke-width="40" pointer-events="stroke"/></g>
-<g id="aUp" style="cursor:pointer"><g id="gUp" class="ar" filter="url(#marker)" fill="none" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M404.6,330.8 A192,192 0 0 0 426.3,278.4"/><path d="M414.2,287.9 L426.3,278.4 L432.5,292.5"/></g><path d="M404.6,330.8 A192,192 0 0 0 426.3,278.4" fill="none" stroke="transparent" stroke-width="40" pointer-events="stroke"/></g>
+<text id="num" x="436" y="222">0</text>
+<text id="ver" x="470" y="474" style="text-anchor:end">v0.2.0</text>
+<g id="aDn" style="cursor:pointer" tabindex="0" role="button" aria-label="Pitch down"><g id="gDn" class="ar" filter="url(#marker)" fill="none" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M72.1,138.9 A192,192 0 0 0 52.2,192.1"/><path d="M64.0,182.2 L52.2,192.1 L45.5,178.2"/></g><path d="M72.1,138.9 A192,192 0 0 0 52.2,192.1" fill="none" stroke="transparent" stroke-width="40" pointer-events="stroke"/></g>
+<g id="aUp" style="cursor:pointer" tabindex="0" role="button" aria-label="Pitch up"><g id="gUp" class="ar" filter="url(#marker)" fill="none" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M404.6,330.8 A192,192 0 0 0 426.3,278.4"/><path d="M414.2,287.9 L426.3,278.4 L432.5,292.5"/></g><path d="M404.6,330.8 A192,192 0 0 0 426.3,278.4" fill="none" stroke="transparent" stroke-width="40" pointer-events="stroke"/></g>
 </svg>
 </div></div>
 <script>
