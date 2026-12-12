@@ -14,54 +14,14 @@
 #include <optional>
 #include <vector>
 #include "BinaryData.h"
+#include "StarPitchLogic.h"
 
 namespace
 {
     // Fixed M/S Adaptive settings.
     constexpr float kSideLevel = 1.00f;
 
-    struct Fifo
-    {
-        std::vector<float> d[2];
-        size_t cap = 0, mask = 0, r = 0, count = 0;
-        int nch = 2;
-
-        void init(size_t minCap, int channels)
-        {
-            nch = channels;
-            cap = 1;
-            while (cap < minCap) cap <<= 1;
-            mask = cap - 1;
-            d[0].assign(cap, 0.f);
-            d[1].assign(cap, 0.f);
-            r = 0;
-            count = 0;
-        }
-        void clear() { r = 0; count = 0; }
-        void pushZeros(size_t n)
-        {
-            n = std::min(n, cap - count);
-            for (int c = 0; c < nch; ++c)
-                for (size_t i = 0; i < n; ++i) d[c][(r + count + i) & mask] = 0.f;
-            count += n;
-        }
-        void push(const float* const* in, size_t n)
-        {
-            n = std::min(n, cap - count);
-            for (int c = 0; c < nch; ++c)
-                for (size_t i = 0; i < n; ++i) d[c][(r + count + i) & mask] = in[c][i];
-            count += n;
-        }
-        size_t pop(float* const* out, size_t n)
-        {
-            n = std::min(n, count);
-            for (int c = 0; c < nch; ++c)
-                for (size_t i = 0; i < n; ++i) out[c][i] = d[c][(r + i) & mask];
-            r = (r + n) & mask;
-            count -= n;
-            return n;
-        }
-    };
+    using starpitch::Fifo;
 
     //==========================================================================
     // Streaming Rubber Band R3 real-time engine, 1 or 2 channels. Any block size in, same size out.
@@ -219,7 +179,8 @@ public:
         using namespace juce;
         AudioProcessorValueTreeState::ParameterLayout l;
         l.add(std::make_unique<AudioParameterFloat>(ParameterID{"semitones", 1}, "Semitones",
-              NormalisableRange<float>(-12.f, 12.f, 1.f), 0.f));
+              NormalisableRange<float>(starpitch::kSemitoneMin, starpitch::kSemitoneMax, starpitch::kSemitoneStep),
+              starpitch::kSemitoneDefault));
         return l;
     }
 
@@ -249,7 +210,7 @@ public:
             return;
         }
         const int total = buf.getNumSamples();
-        const double ratio = std::pow(2.0, (double) semis->load() / 12.0);
+        const double ratio = starpitch::semitonesToRatio((double) semis->load());
         for (auto* e : { engM.get(), engS.get() })
             if (e) e->setRatio(ratio);
 
